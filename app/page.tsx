@@ -84,7 +84,7 @@ function ScoreBarRow({ item }: { item: ScoreBarItem }) {
 
 function ScoreGauge() {
   return (
-    <div className="relative w-[414px] h-[313px] flex-none">
+    <div className="relative w-[414px] h-[313px] flex-none" role="img" aria-label="Current WealthUp score is 43, better than 46 percent of peers">
       <div
         className="absolute pointer-events-none"
         style={{
@@ -136,7 +136,7 @@ function ScoreGauge() {
             You need <span className="font-bold text-[#294F7C]">+27 points</span> to reach a <span className="font-bold text-[#00BA00]">good</span> score of <span className="font-bold text-[#294F7C]">70</span>
           </p>
         </div>
-        <div style={{ width: 0, height: 0, borderLeft: "8px solid transparent", borderRight: "8px solid transparent", borderTop: "10px solid white", filter: "drop-shadow(0px 4px 4px rgba(27,33,44,0.06))" }} />
+        <div aria-hidden="true" style={{ width: 0, height: 0, borderLeft: "8px solid transparent", borderRight: "8px solid transparent", borderTop: "10px solid white", filter: "drop-shadow(0px 4px 4px rgba(27,33,44,0.06))" }} />
       </div>
       <span className="absolute font-['Urbanist'] italic font-normal text-[16px] leading-[19px] text-[#48688E]" style={{ width: "174px", left: "121px", top: "292px" }}>
         Better than <strong className="not-italic">46%</strong> of peers
@@ -150,8 +150,9 @@ function Step1Card() {
   const [customAmount, setCustomAmount] = useState("");
 
   return (
-    <div
+    <article
       className="flex flex-col items-start gap-5 w-[405px] h-[397px] rounded-[20px] p-4"
+      aria-labelledby="step-1-title"
       style={{
         background: "#FFFFFF",
         border: "1px solid #294F7C",
@@ -165,9 +166,9 @@ function Step1Card() {
           Step 1: Critical
         </span>
         <div className="flex flex-col items-start gap-1 w-[365px]">
-          <span className="font-['Inter'] font-semibold text-[18px] leading-[22px] text-[#374E6A] w-full">
+          <h3 id="step-1-title" className="font-['Inter'] font-semibold text-[18px] leading-[22px] text-[#374E6A] w-full">
             Build your safety net (Emergency fund)
-          </span>
+          </h3>
           <span className="font-['Inter'] font-normal text-[12px] leading-[17px] text-gray-500 w-full">
             Ankit, avoid a potential 2-year setback. Build your emergency fund to be risk-free within the next 6 months.
           </span>
@@ -211,8 +212,13 @@ function Step1Card() {
             <span className="font-['Urbanist'] font-semibold text-[12px] text-[#585858] absolute left-0 top-0">
               ₹
             </span>
+            <label htmlFor="custom-amount" className="sr-only">
+              Custom monthly savings amount in rupees
+            </label>
             <input
+              id="custom-amount"
               type="text"
+              inputMode="numeric"
               value={customAmount}
               onChange={(e) => setCustomAmount(e.target.value)}
               placeholder="Enter amount"
@@ -263,7 +269,9 @@ function Step1Card() {
             </div>
           </div>
 
-          <div
+          <button
+            type="button"
+            aria-label="View more recommended funds"
             className="absolute flex items-center justify-center w-[24px] h-[24px] rounded-full z-[2]"
             style={{
               left: "351px", top: "39px",
@@ -271,15 +279,17 @@ function Step1Card() {
               boxShadow: "0px 0px 15px rgba(74, 144, 226, 0.5)",
             }}
           >
-            <svg width="8" height="15" viewBox="0 0 8 15" fill="none">
+            <svg width="8" height="15" viewBox="0 0 8 15" fill="none" aria-hidden="true">
               <path d="M1 1L7 7.5L1 14" stroke="#294F7C" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
-          </div>
+          </button>
         </div>
       </div>
 
       <div className="flex flex-col items-center gap-4 w-[365px]">
-        <div
+        <button
+          type="button"
+          aria-label="Start investing today and gain 20 points"
           className="flex flex-row justify-center items-center gap-[10px] w-full h-[54px] rounded-[90px] px-6 py-3"
           style={{ background: "linear-gradient(90deg, #294F7C 0%, #4B90E2 100%)" }}
         >
@@ -300,10 +310,10 @@ function Step1Card() {
               </span>
             </div>
           </div>
-        </div>
+        </button>
 
         <div className="flex flex-row justify-center items-center gap-1">
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
             <path d="M11 2L4 11H10L9 18L16 9H10L11 2Z" fill="#294F7C" />
           </svg>
           <span className="font-['Inter'] font-bold text-[14px] leading-[17px] text-[#294F7C]">
@@ -312,7 +322,7 @@ function Step1Card() {
           </span>
         </div>
       </div>
-    </div>
+    </article>
   );
 }
 
@@ -326,8 +336,9 @@ interface LockedStepCardProps {
 
 function LockedStepCard({ stepNumber, title, description, buttonLabel, points }: LockedStepCardProps) {
   return (
-    <div
+    <article
       className="flex flex-col items-start justify-between gap-5 w-[405px] h-[397px] rounded-[20px]"
+      aria-labelledby={`step-${stepNumber}-title`}
       style={{
         background: "#F6F6F6",
         border: "1px solid #DDDDDD",
@@ -339,9 +350,9 @@ function LockedStepCard({ stepNumber, title, description, buttonLabel, points }:
           Step {stepNumber}
         </span>
         <div className="flex flex-col items-start gap-1 w-[365px]">
-          <span className="font-['Inter'] font-semibold text-[18px] leading-[22px] text-[#294F7C] w-full">
+          <h3 id={`step-${stepNumber}-title`} className="font-['Inter'] font-semibold text-[18px] leading-[22px] text-[#294F7C] w-full">
             {title}
-          </span>
+          </h3>
           <span className="font-['Inter'] font-normal text-[12px] leading-[17px] text-gray-500 w-full">
             {description}
           </span>
@@ -349,7 +360,10 @@ function LockedStepCard({ stepNumber, title, description, buttonLabel, points }:
       </div>
 
       <div className="flex flex-col items-center gap-4 w-[365px]">
-        <div
+        <button
+          type="button"
+          disabled
+          aria-disabled="true"
           className="relative flex flex-row justify-center items-center gap-[10px] w-full h-[54px] rounded-[90px] px-6 py-3"
           style={{
             background: "linear-gradient(90deg, #294F7C 0%, #4B90E2 100%)",
@@ -371,10 +385,10 @@ function LockedStepCard({ stepNumber, title, description, buttonLabel, points }:
               +{points} pts
             </span>
           </div>
-        </div>
+        </button>
 
         <div className="flex flex-row justify-center items-center gap-1">
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
             <path
               d="M7 9V6.5C7 4.567 8.343 3 10 3C11.657 3 13 4.567 13 6.5V9M5 9H15C15.552 9 16 9.448 16 10V16C16 16.552 15.552 17 15 17H5C4.448 17 4 16.552 4 16V10C4 9.448 4.448 9 5 9Z"
               stroke="#8F8F8F"
@@ -387,27 +401,29 @@ function LockedStepCard({ stepNumber, title, description, buttonLabel, points }:
           </span>
         </div>
       </div>
-    </div>
+    </article>
   );
 }
 
-export default function WealthoMeter() {
+export default function WealthUp() {
   return (
     <div className="min-h-screen pb-16 bg-gradient-to-br from-[#ECF4FB] to-[#F8FAFC] font-['Urbanist',sans-serif]">
-      <nav className="flex items-center justify-center py-5">
-        <Image src="/assets/wealthup1.png" alt="WealthUp" width={120} height={40} />
-      </nav>
+      <header>
+        <nav className="flex items-center justify-center py-5" aria-label="Primary">
+          <Image src="/assets/wealthup1.png" alt="WealthUp" width={120} height={40} />
+        </nav>
+      </header>
 
-      <div className="flex flex-col items-start gap-8 w-[1307px] mx-auto mt-[55px]">
+      <main className="flex flex-col items-start gap-8 w-[1307px] mx-auto mt-[55px]">
         <div className="flex flex-row justify-between items-center w-full h-[78px] gap-1">
           <div className="flex flex-col px-2 items-start gap-1 w-[293px] h-[78px]">
-            <span className="w-[293px] h-[34px] text-[#294F7C] font-['Inter'] font-normal text-[28px] leading-[34px]">
+            <h1 className="w-[293px] h-[34px] text-[#294F7C] font-['Inter'] font-normal text-[28px] leading-[34px]">
               Good Morning, <span className="font-semibold">Ankit!</span>
-            </span>
+            </h1>
             <div className="relative w-[293px] h-[40px]">
-              <span className="absolute left-0 top-[6.5px] w-[686px] h-[27px] text-[#294F7C] font-['Inter'] font-normal text-[22px] leading-[27px] whitespace-nowrap">
+              <p className="absolute left-0 top-[6.5px] w-[686px] h-[27px] text-[#294F7C] font-['Inter'] font-normal text-[22px] leading-[27px] whitespace-nowrap">
                 At <span className="font-semibold">28</span>, your income is strong, but your wealth efficiency is lagging.
-              </span>
+              </p>
             </div>
           </div>
           <div
@@ -415,7 +431,7 @@ export default function WealthoMeter() {
             style={{ boxShadow: "0px 2px 5.9px rgba(0,0,0,0.05)" }}
           >
             <div className="relative w-[24px] h-[24px] flex-shrink-0">
-              <Image src="/assets/check.png" alt="Verified" width={24} height={24} />
+              <Image src="/assets/check.png" alt="" width={24} height={24} aria-hidden="true" />
             </div>
             <span className="w-[140px] h-[18px] text-[#098309] font-['Inter'] font-normal text-[16px] leading-[18px]">
               Verified Analysis
@@ -423,10 +439,14 @@ export default function WealthoMeter() {
           </div>
         </div>
 
-        <div
+        <section
+          aria-labelledby="wealth-score-heading"
           className="relative flex flex-col items-start gap-7 p-6 w-[1307px] h-[397px] rounded-[20px] overflow-hidden"
           style={{ background: "#F8FAFC", boxShadow: "0px 0px 15px rgba(74, 144, 226, 0.5)" }}
         >
+          <h2 id="wealth-score-heading" className="sr-only">
+            WealthUp score overview
+          </h2>
           <div className="absolute pointer-events-none" style={{ width: "1440px", height: "1440px", left: "217px", top: "-570px", opacity: 0.1, transform: "rotate(27.4deg)", zIndex: 0 }}>
             <div className="absolute w-full h-full" style={{ background: "conic-gradient(from 180deg at 50% 50%, rgba(207,230,247,0.1) 0deg, rgba(74,144,226,0.5) 180deg, rgba(207,230,247,0.1) 360deg)", filter: "blur(50px)" }} />
           </div>
@@ -437,9 +457,9 @@ export default function WealthoMeter() {
 
             <div className="flex flex-col justify-center items-start gap-8 w-[746px] h-[349px]">
               <div className="flex flex-col items-start gap-3 w-[484px]">
-                <span className="font-['Urbanist'] font-normal text-[20px] leading-[24px] text-[#294F7C]">
+                <h3 className="font-['Urbanist'] font-normal text-[20px] leading-[24px] text-[#294F7C]">
                   Financial independence age
-                </span>
+                </h3>
                 <div className="relative flex flex-row items-center w-[484px] h-[131px]">
                   <div className="flex flex-col justify-center items-center gap-[10px] w-[210px] h-[131px] rounded-l-[8px] z-0" style={{ background: "#F9F9F9", borderWidth: "1px 0px 1px 1px", borderStyle: "solid", borderColor: "#FFFFFF", boxShadow: "0px 0px 24px rgba(74,144,226,0.25)", padding: "12px 8px" }}>
                     <span className="font-['Urbanist'] font-semibold text-[14px] leading-[17px] text-center tracking-[0.05em] text-[#828282]">Current Trajectory</span>
@@ -462,7 +482,7 @@ export default function WealthoMeter() {
               </div>
 
               <div className="flex flex-col items-start gap-3 w-[746px]">
-                <span className="font-['Urbanist'] font-normal text-[20px] leading-[24px] text-[#294F7C]">Your score breakdown</span>
+                <h3 className="font-['Urbanist'] font-normal text-[20px] leading-[24px] text-[#294F7C]">Your score breakdown</h3>
                 <div className="flex flex-col items-start gap-5 w-[746px]">
                   <div className="flex flex-row items-center pl-2 gap-5 w-[746px]">
                     <ScoreBarRow item={scoreItems[0]} />
@@ -482,16 +502,17 @@ export default function WealthoMeter() {
               </div>
             </div>
           </div>
-        </div>
-        <div
+        </section>
+        <section
+          aria-labelledby="roadmap-heading"
           className="flex flex-col items-start gap-7 p-6 w-[1307px] h-[502px] rounded-[20px]"
           style={{ background: "#F8FAFC", boxShadow: "0px 0px 15px rgba(74, 144, 226, 0.5)" }}
         >
           <div className="flex flex-row items-center gap-8 w-[1259px] h-[29px]">
-            <span className="font-['Urbanist'] font-normal text-[24px] leading-[29px] text-[#294F7C] w-[542px]">
+            <h2 id="roadmap-heading" className="font-['Urbanist'] font-normal text-[24px] leading-[29px] text-[#294F7C] w-[542px]">
               Your personalized roadmap to{" "}
               <span className="font-bold">70+ WealthUp</span> score
-            </span>
+            </h2>
           </div>
 
           <div className="flex flex-row flex-wrap items-start gap-5 w-[1258px] h-[397px]">
@@ -511,8 +532,8 @@ export default function WealthoMeter() {
               points={8}
             />
           </div>
-        </div>
-      </div>
+        </section>
+      </main>
     </div>
   );
 }
